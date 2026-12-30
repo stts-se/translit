@@ -131,7 +131,7 @@ func (translit Translit) Convert(s string) (string, error) {
 			sweAll = append(sweAll, pair{s1: tr.UpcaseInitial(p.s1), s2: tr.UpcaseInitial(p.s2)})
 			sweAll = append(sweAll, pair{s1: tr.Upcase(p.s1), s2: tr.Upcase(p.s2)})
 		}
-		res, err := translit.innerConvert(sweAll, res, false)
+		res, err = translit.innerConvert(sweAll, res, false)
 		if err != nil {
 			return "", err
 		}

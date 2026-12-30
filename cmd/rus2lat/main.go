@@ -22,9 +22,9 @@ func process(translit rus.Translit, s string) {
 	res, err := translit.Convert(s)
 	if err != nil {
 		if *failOnError {
-			log.Fatalf(fmt.Sprintf("%v", err))
+			log.Fatal(err)
 		} else {
-			fmt.Fprintf(os.Stderr, fmt.Sprintf("ERROR %s\t%v\n", s, err))
+			fmt.Fprintf(os.Stderr, "ERROR %s\t%v\n", s, err)
 			return
 		}
 	}
